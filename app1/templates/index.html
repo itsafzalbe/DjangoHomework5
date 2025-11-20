@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .news-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .news-card {
+            background: white;
+            width: 30%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .news-card h2 {
+            font-size: 1.2rem;
+            margin: 10px;
+            color: #007bff;
+        }
+
+        .news-card p {
+            margin: 10px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .news-card a {
+            margin: 10px;
+            padding: 8px 12px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .news-card a:hover {
+            background: #0056b3;
+        }
+
+        @media (max-width: 768px) {
+            .news-card {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .news-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>{{ title }}</h1>
+    <a href="{% url 'add_news' %}" style="display:inline-block; margin-top:10px; padding:10px 20px; background:white; color:#007bff; text-decoration:none; border-radius:5px; font-weight:bold;">
+        Add News
+    </a>
+</header>
+
+<div class="news-container">
+    {% for item in news %}
+        <div class="news-card">
+            {% if item.photo %}
+                <img src="{{ item.photo }}" alt="{{ item.title }}">
+            {% else %}
+                <img src="https://via.placeholder.com/300x150?text=No+Image" alt="No image">
+            {% endif %}
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.context|truncatechars:100 }}</p>
+            <a href="#">View News</a>
+        </div>
+    {% empty %}
+        <p>No news available.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
